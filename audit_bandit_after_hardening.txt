@@ -1,0 +1,41 @@
+Run started:2026-08-15 19:32:11.647299+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'scrypt'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: waf/core/admin_store.py:16:18
+15	
+16	PASSWORD_PREFIX = "scrypt"
+17	
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: waf/core/detectors/ssrf.py:45:61
+44	
+45	            is_loopback = host in {"127.0.0.1", "localhost", "0.0.0.0", "::1"}
+46	            is_private = host.startswith("10.") or host.startswith("192.168.") or host.startswith("172.")
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 6402
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 1
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 0
+Files skipped (0):

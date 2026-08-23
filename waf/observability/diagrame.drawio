@@ -1,0 +1,149 @@
+<mxGraphModel dx="2211" dy="1394" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" parent="1" style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;" value="&lt;b&gt;WAF System - Complete Request Processing Flow&lt;br&gt;نظام جدار حماية التطبيقات - سير العمل الكامل لمعالجة الطلبات&lt;/b&gt;" vertex="1">
+      <mxGeometry height="60" width="1000" x="40" y="20" as="geometry" />
+    </mxCell>
+    <mxCell id="secPolicyMgr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" value="Security Policy Manager&lt;br&gt;مدير سياسات الأمن&lt;br&gt;(1) تعريف سياسات الحماية" vertex="1">
+      <mxGeometry height="70" width="220" x="60" y="120" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-1" edge="1" parent="1" source="wafPolicies" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="notePolicies">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="170" y="540" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="wafPolicies" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" value="WAF Policies&lt;br&gt;سياسات WAF&lt;br&gt;(2) تحويلها إلى سياسات جاهزة" vertex="1">
+      <mxGeometry height="70" width="220" x="60" y="230" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeSecToWAFPol" edge="1" parent="1" source="secPolicyMgr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="wafPolicies">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-2" edge="1" parent="1" source="clientRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="sessionHeader">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="clientRequest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Client Request / URL&lt;br&gt;(3) يرسل العميل الطلب" vertex="1">
+      <mxGeometry height="60" width="200" x="540" y="230" as="geometry" />
+    </mxCell>
+    <mxCell id="httpParser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="HTTP Request Parser&lt;br&gt;(4) استقبال وتحليل الطلب" vertex="1">
+      <mxGeometry height="60" width="200" x="380" y="400" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeReqToParser" edge="1" parent="1" source="clientRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="httpParser">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="480" y="260" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="sessionHeader" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Session &amp; Header Analysis&lt;br&gt;(5) تحليل الجلسة والترويسات" vertex="1">
+      <mxGeometry height="60" width="200" x="650" y="390" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-9" edge="1" parent="1" source="signatureDet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="threatAnalysis">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="710" y="809.9999999999998" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="signatureDet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Signature Detection&lt;br&gt;(7) فحص التواقيع المعروفة" vertex="1">
+      <mxGeometry height="60" width="200" x="790" y="620" as="geometry" />
+    </mxCell>
+    <mxCell id="anomalyDet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Anomaly Detection&lt;br&gt;(8) تحليل السلوك والشذوذ" vertex="1">
+      <mxGeometry height="60" width="200" x="495" y="620" as="geometry" />
+    </mxCell>
+    <mxCell id="ruleFilter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Rule-Based Filtering&lt;br&gt;(9) تطبيق القواعد" vertex="1">
+      <mxGeometry height="60" width="200" x="170" y="620" as="geometry" />
+    </mxCell>
+    <mxCell id="threatAnalysis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="Threat Analysis&lt;br&gt;(10) دمج النتائج وتحليل التهديد" vertex="1">
+      <mxGeometry height="60" width="200" x="495" y="770" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeRuleToThreat" edge="1" parent="1" source="ruleFilter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="threatAnalysis">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="270" y="700" />
+          <mxPoint x="410" y="700" />
+          <mxPoint x="410" y="790" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="attackDetected" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Attack Detected?&lt;br&gt;(11) هل تم اكتشاف هجوم؟" vertex="1">
+      <mxGeometry height="90" width="220" x="485" y="875" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeThreatToAttack" edge="1" parent="1" source="threatAnalysis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="attackDetected">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="yesText" edge="1" parent="1" source="attackDetected" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#b85450;fontColor=#b85450;fontSize=14;" target="blockRequest" value="Yes / نعم">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1040" y="920" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="blockRequest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" value="Block Request&lt;br&gt;(12) منع الطلب" vertex="1">
+      <mxGeometry height="60" width="180" x="1080" y="890" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeBlockToAlert" edge="1" parent="1" source="blockRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="generateAlert">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="generateAlert" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" value="Generate Alert&lt;br&gt;(13) إنشاء تنبيه" vertex="1">
+      <mxGeometry height="60" width="180" x="1080" y="990" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeAlertToLogs" edge="1" parent="1" source="generateAlert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="securityLogs">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="securityLogs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" value="Security Logs&lt;br&gt;(14) تسجيل الحدث في سجلات الأمان" vertex="1">
+      <mxGeometry height="60" width="180" x="1080" y="1090" as="geometry" />
+    </mxCell>
+    <mxCell id="noText" edge="1" parent="1" source="attackDetected" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#82b366;fontColor=#82b366;fontSize=14;" target="forwardRequest" value="No / لا">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="forwardRequest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Forward Request&lt;br&gt;(15) تمرير الطلب إلى الخادم" vertex="1">
+      <mxGeometry height="60" width="180" x="245" y="890" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeForwardToWeb" edge="1" parent="1" source="forwardRequest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="webAppServer">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="webAppServer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Web Application Server&lt;br&gt;(16) خادم التطبيق (DVWA/Mock)" vertex="1">
+      <mxGeometry height="60" width="180" x="245" y="990" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeWebToResponse" edge="1" parent="1" source="webAppServer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="appResponse">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="appResponse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Application Response&lt;br&gt;(17) استجابة التطبيق" vertex="1">
+      <mxGeometry height="60" width="180" x="245" y="1090" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeResponseToInspect" edge="1" parent="1" source="appResponse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="responseInspection">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="responseInspection" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Response Inspection&lt;br&gt;(18) فحص الاستجابة" vertex="1">
+      <mxGeometry height="60" width="180" x="245" y="1190" as="geometry" />
+    </mxCell>
+    <mxCell id="edgeInspectToSend" edge="1" parent="1" source="responseInspection" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;" target="sendResponse">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="sendResponse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="Send Response to Client&lt;br&gt;(19) إرسال النتيجة للمستخدم" vertex="1">
+      <mxGeometry height="60" width="180" x="245" y="1290" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-7" edge="1" parent="1" source="notePolicies" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="signatureDet">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-8" edge="1" parent="1" source="notePolicies" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="ruleFilter">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="notePolicies" parent="1" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;dashed=1;" value="تُطبق السياسات أثناء معالجة المحرك (WAF Engine)" vertex="1">
+      <mxGeometry height="40" width="240" x="440" y="520" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-3" edge="1" parent="1" source="httpParser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.203;entryY=0.118;entryDx=0;entryDy=0;entryPerimeter=0;" target="notePolicies">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-5" edge="1" parent="1" source="sessionHeader" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.803;entryY=-0.082;entryDx=0;entryDy=0;entryPerimeter=0;" target="notePolicies">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-6" edge="1" parent="1" source="notePolicies" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.369;entryY=-0.026;entryDx=0;entryDy=0;entryPerimeter=0;" target="anomalyDet">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="9lkhwEO75huTAfCQET6T-10" edge="1" parent="1" source="anomalyDet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.563;entryY=0.045;entryDx=0;entryDy=0;entryPerimeter=0;" target="threatAnalysis">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البنية الآمنة للوصول الإداري</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0} /* remove default page margin to avoid extra 8px top/bottom */
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding:48px 72px 0}
+.bar{height:3px;background:#0D6EFD;margin-bottom:18px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:38px;margin:12px 0 12px;line-height:1.2}
+.subtitle{font-size:18px;color:#9eb2c8;margin:0}
+/* reduced diagram height and top gap to save vertical space (keeps fonts same) */
+.diagram{position:relative;min-height:300px;margin-top:20px;border-top:1px solid #25405d;border-bottom:1px solid #25405d;background:linear-gradient(180deg,rgba(16,38,62,.45),rgba(8,20,38,.2))}
+.zone{position:absolute;top:22px;font-size:13px;color:#74e0ff;letter-spacing:1px;font-weight:700}
+.z1{right:22px}.z2{right:292px}.z3{right:562px}.z4{right:832px}.z5{left:20px}
+.node{position:absolute;top:92px;width:190px;min-height:118px;padding:18px 14px 0;text-align:center;background:#10263e;border:1px solid #39617f}
+.node h3{font-size:21px;margin:0 0 12px;color:#fff}.node p{font-size:15px;line-height:1.4;color:#b9c8d9;margin:0}
+.n-admin{right:20px;border-color:#0DCAF0;background:#0e3048}.n-auth{right:290px}.n-guard{right:560px;background:#12324a;border-color:#0D6EFD}.n-proxy{right:830px}.n-user{left:20px;border-color:#55738f}
+.arrow{position:absolute;top:146px;height:3px;background:#0D6EFD;width:78px}.arrow:after{content:"";position:absolute;left:0;top:-5px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:11px solid #0D6EFD}.a1{right:210px}.a2{right:480px}.a3{right:750px}.a4{left:210px}
+.lock{position:absolute;top:232px;right:552px;color:#74e0ff;font-size:16px}.loopback{position:absolute;top:232px;right:18px;color:#74e0ff;font-size:15px}
+/* reduced trust gap and slightly smaller spacing to save height */
+.trust{position:absolute;top:274px;right:0;left:0;display:grid;grid-template-columns:190px 190px 190px 190px 190px;gap:40px;direction:rtl}.trust div{text-align:center;color:#7f98b0;font-size:13px}
+.bottom{position:absolute;left:72px;right:72px;bottom:30px;display:grid;grid-template-columns:1fr 1fr;gap:36px;border-top:2px solid #0DCAF0;padding-top:10px}
+.bottom h4{margin:0 0 7px;color:#74e0ff;font-size:16px}.bottom p{margin:0;color:#b9c8d9;font-size:16px;line-height:1.45}.footer{position:absolute;bottom:12px;left:72px;color:#6e89a5;font-size:13px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="inner"><div class="bar"></div><div class="kicker">04 / ARCHITECTURE</div><h1 class="title">البنية الآمنة للوصول الإداري</h1><p class="subtitle">المسار الإداري يمر عبر طبقات تحقق مستقلة قبل الوصول إلى لوحة الامتيازات.</p>
+<div class="diagram"><div class="zone z1">منطقة الإدارة</div><div class="zone z2">هوية وصلاحيات</div><div class="zone z3">حدود التطبيق</div><div class="zone z4">نقطة الدخول</div><div class="zone z5">المستخدم</div>
+<div class="node n-admin"><h3>لوحة الإدارة</h3><p>/admin/*<br>قراءة وتغيير ومراجعة</p></div><div class="node n-auth"><h3>Auth / RBAC / CSRF</h3><p>جلسة + دور + رمز حماية</p></div><div class="node n-guard"><h3>WAF Network Guard</h3><p>فحص المصدر ورفض مبكر</p></div><div class="node n-proxy"><h3>TLS Reverse Proxy</h3><p>HTTPS وproxy موثوق</p></div><div class="node n-user"><h3>المستخدم الإداري</h3><p>شبكة مصرح بها أو VPN</p></div>
+<div class="arrow a1"></div><div class="arrow a2"></div><div class="arrow a3"></div><div class="arrow a4"></div><div class="lock">● الثقة تتزايد فقط بعد كل تحقق</div><div class="loopback">WAF: 127.0.0.1:8000</div><div class="trust"><div>امتيازات عالية</div><div>هوية موثقة</div><div>مصدر مسموح</div><div>TLS / proxy</div><div>مصدر معروف</div></div></div>
+</div>
+<div class="bottom"><div><h4>مسار الإدارة</h4><p>HTTPS → proxy موثوق → Network Guard → Auth/RBAC/CSRF → لوحة الإدارة.</p></div><div><h4>مسار الحماية</h4><p>الطلبات التشغيلية تمر إلى محرك الكشف والسياسة؛ التقارير الجانبية لا تتحكم في قرار الحظر.</p></div></div><div class="footer">WAF Pro · Secure Admin Path</div>
+</div>
+</body>
+</html>

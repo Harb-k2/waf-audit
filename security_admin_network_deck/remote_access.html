@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوصول البعيد يتطلب إعدادًا محصّنًا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding:52px 48px 0}
+.bar{height:3px;background:#0D6EFD;width:100%;margin-bottom:18px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:39px;line-height:1.2;margin:12px 0 12px}
+.subtitle{font-size:18px;color:#9fb4c9;margin:0 0 20px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;direction:rtl;align-items:stretch}
+.step{min-height:160px;background:#10263e;padding:16px 14px 0;position:relative;border-top:3px solid #0DCAF0}
+.step:after{content:"";position:absolute;left:-17px;top:80px;width:13px;min-height:2px;background:#0D6EFD}
+.step:last-child:after{display:none}
+.num{font-size:14px;color:#74e0ff;letter-spacing:1px;font-weight:700;margin-bottom:12px}
+.step h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.step p{font-size:17px;line-height:1.48;color:#c2d1df;margin:0}
+.code{color:#74e0ff;font-family:Consolas,monospace;font-size:15px;display:block;margin-top:8px;direction:ltr;text-align:right}
+.fail{position:absolute;left:48px;right:48px;bottom:90px;border-top:2px solid #ff8b7b;padding-top:12px;display:flex;align-items:baseline;gap:16px}
+.fail-label{font-size:15px;color:#ffb4a8;letter-spacing:1px;font-weight:700}
+.fail-text{font-size:23px;font-weight:700;color:#fff}
+.warning{position:absolute;bottom:50px;left:48px;color:#8fa6bd;font-size:14px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="inner">
+<div class="bar"></div>
+<div class="kicker">06 / REMOTE ADMIN ACCESS</div>
+<h1 class="title">الوصول البعيد يتطلب إعدادًا محصّنًا</h1>
+<p class="subtitle">أي توسيع للـ allowlist يفعّل شروطًا إضافية؛ لا يوجد مسار بعيد آمن بالإعدادات الافتراضية.</p>
+<div class="flow">
+<section class="step"><div class="num">01 / CHANNEL</div><h2>HTTPS Cookie</h2><p>امنع إرسال جلسة الإدارة عبر HTTP غير المشفر عند فتح الوصول خارج loopback.</p><span class="code">ADMIN_SESSION_SECURE=true</span></section>
+<section class="step"><div class="num">02 / IDENTITY</div><h2>TOTP</h2><p>اجعل كلمة المرور عاملًا أولًا، والرمز المؤقت عاملًا ثانيًا للحسابات الإدارية.</p><span class="code">ADMIN_TOTP_REQUIRED=true</span></section>
+<section class="step"><div class="num">03 / NETWORK</div><h2>CIDR ضيق</h2><p>حدد شبكة الإدارة أو عناوين VPN المطلوبة فقط، ولا تستخدم نطاقًا عامًا.</p><span class="code">ADMIN_ALLOWED_CIDRS</span></section>
+<section class="step"><div class="num">04 / PROXY</div><h2>Proxy موثوق</h2><p>لا تُقبل X-Forwarded-For إلا من reverse proxy مُعرّف صراحة.</p><span class="code">ADMIN_TRUSTED_PROXY_CIDRS</span></section>
+</div>
+</div>
+<div class="fail"><span class="fail-label">FAIL-CLOSED</span><span class="fail-text">إذا غابت HTTPS cookie أو TOTP عند الوصول البعيد، يُرفض الطلب تلقائيًا.</span></div>
+<div class="warning">لا تستخدم 0.0.0.0/0 كحل إداري؛ استخدم VPN أو شبكة إدارة محددة.</div>
+</div>
+</body>
+</html>

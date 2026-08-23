@@ -1,0 +1,40 @@
+.................................F.....                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_apply_telegram_settings_masks_secret_and_audits _____________
+
+admin_credentials = {'username': 'admin', 'password': 'change-me', 'cookie_name': 'waf_admin_session'}
+
+    def test_apply_telegram_settings_masks_secret_and_audits(admin_credentials):
+        before = len(read_logs_by_type("admin_audit", limit=500))
+        result = _apply_telegram_settings(
+            request=make_request(),
+            admin={
+                "username": admin_credentials["username"],
+                "session_id": "test-session",
+                "client_ip": "127.0.0.1",
+            },
+            enabled=True,
+            chat_id="123456789",
+            notify_on_blocked=True,
+            notify_on_suspicious=False,
+            notify_on_llm_gated_block=True,
+            message_max_length=1400,
+            bot_token="123456:super-secret-telegram-token",
+        )
+    
+        assert result["telegram"]["bot_token_masked"] != "123456:super-secret-telegram-token"
+        assert result["telegram"]["chat_id_masked"] != "123456789"
+    
+        audit_event = read_logs_by_type("admin_audit", limit=500)[before:][-1]
+        details = audit_event["details"]
+        assert audit_event["action"] == "update_telegram_settings"
+        assert "super-secret-telegram-token" not in json.dumps(details)
+>       assert details["bot_token_masked"].startswith("1234")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x7fac06f599f0>('1234')
+E        +    where <built-in method startswith of str object at 0x7fac06f599f0> = '[redacted]'.startswith
+
+tests/test_telegram_alerts.py:71: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_telegram_alerts.py::test_apply_telegram_settings_masks_secret_and_audits
+1 failed, 38 passed in 1.66s

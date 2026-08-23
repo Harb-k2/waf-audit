@@ -1,0 +1,71 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  mock-backend:
+    build: .
+    restart: unless-stopped
+    command: ["uvicorn", "mock_backend:app", "--host", "0.0.0.0", "--port", "42001"]
+    expose:
+      - "42001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:42001/health', timeout=3)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  waf:
+    build: .
+    restart: unless-stopped
+    environment:
+      TARGET_URL: ${TARGET_URL:-http://mock-backend:42001}
+      WAF_PORT: 8000
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+      BAN_TIME: ${BAN_TIME:-60}
+      REQUEST_LIMIT: ${REQUEST_LIMIT:-20}
+      TIME_WINDOW: ${TIME_WINDOW:-10}
+      MAX_BODY_BYTES: ${MAX_BODY_BYTES:-1048576}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:?Set ADMIN_USERNAME in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set a strong ADMIN_PASSWORD in .env}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?Set a random ADMIN_SESSION_SECRET in .env}
+      ADMIN_SESSION_SECURE: ${ADMIN_SESSION_SECURE:-true}
+      ADMIN_ALLOWED_CIDRS: ${ADMIN_ALLOWED_CIDRS:-127.0.0.1/32,::1/128}
+      ADMIN_TRUSTED_PROXY_CIDRS: ${ADMIN_TRUSTED_PROXY_CIDRS:-}
+      ADMIN_TOTP_REQUIRED: ${ADMIN_TOTP_REQUIRED:-true}
+      ADMIN_TOTP_SECRET: ${ADMIN_TOTP_SECRET:-}
+      ADMIN_ROLE: ${ADMIN_ROLE:-owner}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      PROMETHEUS_METRICS_PUBLIC: ${PROMETHEUS_METRICS_PUBLIC:-false}
+    # Never publish the administrative surface to all host interfaces by default.
+    # For remote administration, place a TLS reverse proxy in front and explicitly
+    # configure WAF_BIND_ADDRESS/ADMIN_ALLOWED_CIDRS.
+    ports:
+      - "${WAF_BIND_ADDRESS:-127.0.0.1}:${WAF_PORT:-8000}:8000"
+    volumes:
+      - waf_data:/app/waf/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+      mock-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis_data:
+  waf_data:

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ما الذي يحميه مسار المصادقة؟</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding-top:48px;padding-left:72px;padding-right:72px}
+.bar{width:100%;height:3px;background:#0D6EFD;margin-bottom:12px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:38px;line-height:1.2;margin:11px 0 20px;font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid #31506e;border-bottom:1px solid #31506e;direction:rtl;margin-bottom:12px}
+.step{min-height:64px;padding:10px 12px 0;border-left:1px solid #31506e;position:relative}
+.step:last-child{border-left:0}
+.step-number{font-size:13px;color:#0DCAF0;font-weight:700;margin-bottom:6px}
+.step-title{font-size:17px;font-weight:700;line-height:1.2;color:#fff}
+.step-note{font-size:13px;color:#9db2c6;margin-top:5px;line-height:1.25}
+.flow-arrow{position:absolute;left:-8px;top:29px;color:#0D6EFD;font-size:18px;background:#081426;padding-top:0}
+.matrix{width:100%;border-top:1px solid #31506e}
+.matrix-row{display:grid;grid-template-columns:1fr 2.35fr;min-height:44px;border-bottom:1px solid #25405d;align-items:center}
+.matrix-row>div{padding:0 16px;font-size:16px;line-height:1.35}
+.matrix-head{background:#10263e;color:#74e0ff;font-weight:700;min-height:32px}
+.matrix-head>div{font-size:14px}
+.control{font-weight:700;color:#fff}
+.function{color:#b9c8d9}
+.summary{position:absolute;left:72px;right:72px;bottom:56px;border-top:2px solid #0DCAF0;padding-top:13px;color:#fff;font-size:20px;font-weight:700}
+.summary span{color:#74e0ff;font-size:14px;margin-left:16px;letter-spacing:1px}
+.footer{position:absolute;bottom:32px;left:72px;color:#6e89a5;font-size:12px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+  <div class="inner">
+    <div class="bar"></div>
+    <div class="kicker">07 / IDENTITY &amp; ACCESS</div>
+    <h1 class="title">ما الذي يحميه مسار المصادقة؟</h1>
+    <div class="flow">
+      <div class="step"><div class="step-number">01</div><div class="step-title">المصدر</div><div class="step-note">عنوان الشبكة</div><span class="flow-arrow">←</span></div>
+      <div class="step"><div class="step-number">02</div><div class="step-title">الجلسة</div><div class="step-note">HMAC + إبطال</div><span class="flow-arrow">←</span></div>
+      <div class="step"><div class="step-number">03</div><div class="step-title">كلمة المرور</div><div class="step-note">scrypt</div><span class="flow-arrow">←</span></div>
+      <div class="step"><div class="step-number">04</div><div class="step-title">العامل الثاني</div><div class="step-note">TOTP</div><span class="flow-arrow">←</span></div>
+      <div class="step"><div class="step-number">05</div><div class="step-title">الصلاحية</div><div class="step-note">RBAC</div><span class="flow-arrow">←</span></div>
+      <div class="step"><div class="step-number">06</div><div class="step-title">التغيير</div><div class="step-note">CSRF + تدقيق</div></div>
+    </div>
+    <div class="matrix">
+      <div class="matrix-row matrix-head"><div>الضابط</div><div>ما الذي يمنعه أو يحدّه؟</div></div>
+      <div class="matrix-row"><div class="control">HMAC session token</div><div class="function">يمنع العبث بالجلسة ويربطها بمستخدم ومعرّف جلسة قابل للإبطال.</div></div>
+      <div class="matrix-row"><div class="control">scrypt</div><div class="function">يرفع تكلفة تخمين كلمات المرور ويحمي القيم المخزنة من المقارنة المباشرة.</div></div>
+      <div class="matrix-row"><div class="control">TOTP</div><div class="function">يضيف عاملًا ثانيًا للحسابات الإدارية، خصوصًا عند السماح بالوصول البعيد.</div></div>
+      <div class="matrix-row"><div class="control">Rate limiting</div><div class="function">يقلل محاولات التخمين ويسجل الفشل المتكرر بدل السماح بتجارب غير محدودة.</div></div>
+      <div class="matrix-row"><div class="control">RBAC + CSRF</div><div class="function">يفصل الصلاحيات ويمنع تنفيذ تغييرات إدارية من صفحات خارجية أو جلسات غير مصرح بها.</div></div>
+    </div>
+  </div>
+  <div class="summary"><span>الخلاصة</span> الوصول المحلي لا يلغي المصادقة؛ إنه يضيف طبقة قبلها، ثم تُطبق الهوية والصلاحيات والتدقيق.</div>
+  <div class="footer">WAF Pro · Authentication Control Plane</div>
+</div>
+</body>
+</html>

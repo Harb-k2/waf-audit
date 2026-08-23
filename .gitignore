@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Test and lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local app data and logs
+waf/logs/*.db
+waf/logs/*.db-*
+waf/logs/*.sqlite
+waf/logs/*.sqlite-*
+waf/logs/*.sqlite3
+waf/logs/*.sqlite3-*
+waf/logs/*.log
+waf/logs/*.json
+.backups/
+
+
+# Local tooling artifacts
+.codex
+.DS_Store
+*.log

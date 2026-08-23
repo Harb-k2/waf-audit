@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفاع متعدد الطبقات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding:40px 72px 0}
+.bar{height:3px;background:#0D6EFD;width:100%;margin-bottom:24px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:38px;line-height:1.2;margin:12px 0 34px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;direction:rtl;position:relative}
+.flow:before{content:"";position:absolute;top:72px;left:40px;right:40px;height:2px;background:linear-gradient(90deg,#0DCAF0,#0D6EFD,#0DCAF0);opacity:.75}
+.layer{position:relative;z-index:1;text-align:center;padding:0 12px}
+.dot{width:74px;min-height:74px;border-radius:50%;margin:0 auto 16px;background:#0e2741;border:2px solid #0DCAF0;color:#74e0ff;font-size:27px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.layer:nth-child(2) .dot{border-color:#0D6EFD}.layer:nth-child(3) .dot{border-color:#74e0ff}.layer:nth-child(4) .dot{border-color:#0DCAF0}.layer:nth-child(5) .dot{border-color:#0D6EFD}
+.name{font-size:21px;font-weight:700;margin-bottom:14px;color:#fff}.desc{font-size:16px;line-height:1.52;color:#b9c8d9;min-height:86px}.tag{margin-top:18px;color:#74e0ff;font-size:14px;font-weight:700;letter-spacing:.4px}
+.bottom{position:absolute;left:72px;right:72px;bottom:40px;border-top:2px solid #0DCAF0;padding-top:17px;display:flex;gap:20px;align-items:baseline}.bottom-label{font-size:15px;color:#74e0ff;font-weight:700}.bottom-text{font-size:22px;font-weight:700;color:#fff}.footer{position:absolute;bottom:10px;left:72px;color:#6e89a5;font-size:13px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="inner"><div class="bar"></div><div class="kicker">03 / DEFENSE IN DEPTH</div><h1 class="title">دفاع متعدد الطبقات بدل الاعتماد على كلمة المرور</h1>
+<div class="flow">
+<section class="layer"><div class="dot">01</div><div class="name">النشر</div><div class="desc">Docker مربوط بـ loopback افتراضيًا بدل نشر المنفذ على كل الواجهات.</div><div class="tag">تقليل التعرض</div></section>
+<section class="layer"><div class="dot">02</div><div class="name">الشبكة</div><div class="desc">قائمة CIDR تحدد الشبكات المقبولة للوصول إلى `/admin`.</div><div class="tag">مصدر مصرح</div></section>
+<section class="layer"><div class="dot">03</div><div class="name">الـ Proxy</div><div class="desc">لا ثقة في `X-Forwarded-For` إلا من proxy موثوق ومُعرّف صراحة.</div><div class="tag">حدود الثقة</div></section>
+<section class="layer"><div class="dot">04</div><div class="name">التطبيق</div><div class="desc">حاجز مبكر يرفض مسارات الإدارة قبل الوصول إلى المعالج أو الصفحة.</div><div class="tag">Fail-closed</div></section>
+<section class="layer"><div class="dot">05</div><div class="name">الهوية</div><div class="desc">جلسة موقعة، RBAC، CSRF، تحديد محاولات الدخول، وTOTP.</div><div class="tag">امتياز مضبوط</div></section>
+</div></div>
+<div class="bottom"><span class="bottom-label">الفكرة الأساسية</span><span class="bottom-text">فشل طبقة واحدة لا يعني فتح اللوحة؛ كل طبقة تضيف شرطًا مستقلًا للوصول.</span></div><div class="footer">WAF Pro · Admin Surface Hardening</div>
+</div>
+</body>
+</html>

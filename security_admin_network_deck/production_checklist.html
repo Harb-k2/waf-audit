@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قائمة تشغيل آمن قبل الإنتاج</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding-top:48px;padding-left:48px;padding-right:48px}
+.bar{height:3px;background:#0D6EFD;width:100%;margin-bottom:16px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:39px;line-height:1.2;margin:12px 0 9px}
+.subtitle{font-size:18px;color:#a9bdd0;line-height:1.45;margin:0 0 18px}
+.checklist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;direction:rtl;border-top:1px solid #31506e;padding-top:8px}
+.item{min-height:86px;border-bottom:1px solid #25405d;display:grid;grid-template-columns:62px 1fr 94px;gap:10px;align-items:center;direction:rtl}
+.num{width:46px;min-height:46px;border:2px solid #0DCAF0;color:#74e0ff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.item:nth-child(2) .num,.item:nth-child(5) .num{border-color:#0D6EFD}
+.copy h2{font-size:19px;margin:0 0 6px;color:#fff;line-height:1.2}.copy p{font-size:15px;line-height:1.35;color:#b9c8d9;margin:0}.code{font-family:Consolas,monospace;color:#74e0ff;direction:ltr;display:inline-block;margin-top:3px}
+.status{text-align:left;font-size:13px;color:#74e0ff;font-weight:700;letter-spacing:.4px}.status:before{content:"✓";font-size:17px;margin-left:6px;color:#0DCAF0}
+.gate{position:absolute;left:48px;right:48px;bottom:36px;border-top:2px solid #0DCAF0;padding-top:12px;display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline}
+.gate-label{font-size:15px;color:#74e0ff;font-weight:700;letter-spacing:1px}.gate-text{font-size:22px;font-weight:700;line-height:1.35;color:#fff}
+.footer{position:absolute;left:48px;bottom:12px;color:#6e89a5;font-size:13px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="inner">
+<div class="bar"></div>
+<div class="kicker">10 / PRODUCTION READINESS</div>
+<h1 class="title">قائمة تشغيل آمن قبل الإنتاج</h1>
+<p class="subtitle">لا تعرّض لوحة الإدارة للعامة قبل إكمال هذه الشروط وتوثيق نتيجة كل خطوة.</p>
+<div class="checklist">
+<section class="item"><div class="num">01</div><div class="copy"><h2>غيّر الأسرار</h2><p>كلمة مرور قوية وفريدة وسر جلسة عشوائي قبل أي تشغيل خارج الاختبار.<br><span class="code">ADMIN_PASSWORD · ADMIN_SESSION_SECRET</span></p></div><div class="status">إلزامي</div></section>
+<section class="item"><div class="num">02</div><div class="copy"><h2>أبقِ الربط محليًا</h2><p>استخدم loopback افتراضيًا، ولا تنشر منفذ الإدارة على جميع الواجهات.<br><span class="code">WAF_BIND_ADDRESS=127.0.0.1</span></p></div><div class="status">افتراضي</div></section>
+<section class="item"><div class="num">03</div><div class="copy"><h2>حصّن الوصول البعيد</h2><p>فعّل TLS وSecure Cookie وTOTP عند الحاجة إلى شبكة بعيدة.<br><span class="code">ADMIN_SESSION_SECURE · ADMIN_TOTP_REQUIRED</span></p></div><div class="status">شرط بعيد</div></section>
+<section class="item"><div class="num">04</div><div class="copy"><h2>ضيّق الشبكة والـ proxy</h2><p>اسمح بشبكة الإدارة أو VPN فقط، وثق في proxy محدد صراحة.<br><span class="code">ADMIN_ALLOWED_CIDRS · TRUSTED_PROXY_CIDRS</span></p></div><div class="status">دقيق</div></section>
+<section class="item"><div class="num">05</div><div class="copy"><h2>فعّل المراقبة والتدقيق</h2><p>راجع محاولات الدخول وتغييرات السياسة وعمليات rollback وسجلات الرفض.</p></div><div class="status">مستمر</div></section>
+<section class="item"><div class="num">06</div><div class="copy"><h2>اختبر قبل التعرض العام</h2><p>تحقق من firewall وTLS والاستعادة على staging، ثم أعد فحص الحزمة والاعتماديات.</p></div><div class="status">بوابة</div></section>
+</div>
+</div>
+<div class="gate"><div class="gate-label">قرار النشر</div><div class="gate-text">إذا فشل شرط واحد، يبقى الوصول الإداري محصورًا محليًا حتى تصحيح الإعداد وإعادة الاختبار.</div></div>
+<div class="footer">WAF Pro · Production Security Checklist</div>
+</div>
+</body>
+</html>

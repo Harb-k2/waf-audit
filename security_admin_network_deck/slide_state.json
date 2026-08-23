@@ -1,0 +1,144 @@
+{
+  "project_info": {
+    "title": "تقوية أمن WAF وشبكة الإدارة",
+    "created": 1787000449.894,
+    "last_updated": 1787000889.654,
+    "total_slides": 12
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "why_admin_isolation",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "threat_model",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "defense_layers",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "secure_architecture",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "loopback_policy",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "remote_access",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "auth_controls",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "surface_reduction",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "validation",
+      "state": "edited",
+      "pageNum": 10
+    },
+    {
+      "id": "production_checklist",
+      "state": "edited",
+      "pageNum": 11
+    },
+    {
+      "id": "closing",
+      "state": "edited",
+      "pageNum": 12
+    }
+  ],
+  "outline": [
+    {
+      "id": "cover",
+      "title": "تقوية أمن WAF وشبكة الإدارة",
+      "summary": "عنوان العرض والعنوان الفرعي: إجراءات العزل، المصادقة، والوصول الآمن.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "why_admin_isolation",
+      "title": "لماذا نحتاج إلى عزل لوحة الإدارة؟",
+      "summary": "يوضح حساسية لوحة الإدارة، مخاطر كشفها داخل الشبكة وخارجها، والهدف التشغيلي للعزل.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "threat_model",
+      "title": "نموذج التهديد وحدود الثقة",
+      "summary": "مقارنة مصادر الطلب ومخاطرها والسياسات التي تمنع الاستغلال أو الحركة الجانبية.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "defense_layers",
+      "title": "دفاع متعدد الطبقات بدل الاعتماد على كلمة المرور",
+      "summary": "يعرض طبقات النشر والشبكة والـ proxy والتطبيق والهوية كمنظومة دفاع متكاملة.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "secure_architecture",
+      "title": "البنية الآمنة للوصول الإداري",
+      "summary": "مخطط معماري يوضح مسار المستخدم الإداري عبر TLS والـ reverse proxy وحاجز WAF.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "loopback_policy",
+      "title": "سياسة الشبكة الافتراضية: Loopback فقط",
+      "summary": "شرح ADMIN_ALLOWED_CIDRS والرفض المبكر لجميع مسارات الإدارة مع طبقة تحقق ثانية.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "remote_access",
+      "title": "الوصول البعيد يتطلب إعدادًا محصّنًا",
+      "summary": "يوضح شروط HTTPS cookie وTOTP وCIDR وproxy الموثوق للوصول الإداري البعيد.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "auth_controls",
+      "title": "ما الذي يحميه مسار المصادقة؟",
+      "summary": "جدول يشرح الجلسات الموقعة وscrypt وTOTP وRate Limiting وRBAC وCSRF.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "surface_reduction",
+      "title": "منع التسريب وتقليل سطح الاستكشاف",
+      "summary": "يعرض إغلاق OpenAPI ورؤوس الحماية ومنع التخزين المؤقت واستبعاد الأسرار من الحزمة.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "validation",
+      "title": "التحقق الأمني بعد التقوية",
+      "summary": "نتائج 76 اختبارًا وفحوص compileall وBandit وpip-audit واختبارات العزل الشبكي.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "production_checklist",
+      "title": "قائمة تشغيل آمن قبل الإنتاج",
+      "summary": "خطوات عملية لتغيير الأسرار وضبط الشبكة وTLS وTOTP والاختبار قبل التعرض العام.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "closing",
+      "title": "الخلاصة",
+      "summary": "الخلاصة التنفيذية: الوصول المحلي هو الافتراضي والوصول البعيد استثناء موثق ومختبر.",
+      "image_plan": "Use a suitable image if needed"
+    }
+  ]
+}

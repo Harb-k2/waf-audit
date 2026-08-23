@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><title>نموذج التهديد وحدود الثقة</title><style>
+*{box-sizing:border-box}
+body{margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative}
+.inner{padding:40px 72px 0}
+.bar{height:3px;background:#0D6EFD;margin-bottom:24px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:39px;margin:12px 0 28px}
+.table{width:100%;border-top:1px solid #31506e}
+.row{display:grid;grid-template-columns:1.15fr 1.55fr 1fr 1.7fr;min-height:70px;border-bottom:1px solid #25405d;align-items:center}
+.row>div{padding:0 18px;font-size:17px;line-height:1.38}
+.head{background:#10263e;color:#74e0ff;font-weight:700;min-height:44px}
+.head>div{font-size:15px;letter-spacing:.5px}
+.source{font-weight:700;color:#fff}
+.policy{color:#b9d8eb}
+.danger{color:#ffb4a8}
+.summary{position:absolute;left:72px;right:72px;bottom:40px;border-top:2px solid #0DCAF0;padding-top:12px;color:#fff;font-size:22px;font-weight:700}
+.summary span{color:#74e0ff;margin-left:18px;font-size:15px}
+</style></head><body><div class="slide-container"><div class="inner"><div class="bar"></div><div class="kicker">02 / THREAT MODEL</div><h1 class="title">نموذج التهديد وحدود الثقة</h1><div class="table"><div class="row head"><div>مصدر الطلب</div><div>الخطر الرئيسي</div><div>حد الثقة</div><div>السياسة الجديدة</div></div><div class="row"><div class="source">الإنترنت العام</div><div class="danger">تخمين بيانات الدخول واستكشاف المسارات</div><div>غير موثوق</div><div class="policy">رفض مبكر وعدم كشف وجود اللوحة</div></div><div class="row"><div class="source">شبكة داخلية غير موثوقة</div><div class="danger">حركة جانبية أو حساب مخترق</div><div>غير موثوق</div><div class="policy">لا وصول إلا عبر CIDR مصرح</div></div><div class="row"><div class="source">Reverse Proxy</div><div class="danger">تزوير X-Forwarded-For</div><div>ثقة مشروطة</div><div class="policy">الثقة فقط في proxy مُعرّف</div></div><div class="row"><div class="source">مستخدم محلي</div><div class="danger">إساءة استخدام صلاحيات المضيف</div><div>محلي ≠ موثوق</div><div class="policy">المصادقة وRBAC وCSRF ما زالت مطلوبة</div></div><div class="row"><div class="source">إعداد خاطئ</div><div class="danger">فتح غير مقصود للوحة</div><div>خطر تشغيلي</div><div class="policy">وضع fail-closed</div></div></div></div><div class="summary"><span>النتيجة</span> لا توجد ثقة ضمنية؛ كل مسار يحتاج دليلًا صريحًا على الأهلية.</div></div></body></html>

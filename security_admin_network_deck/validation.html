@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحقق الأمني بعد التقوية</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding-top:48px;padding-left:40px;padding-right:40px}
+.bar{height:3px;background:#0D6EFD;width:100%;margin-bottom:8px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:38px;line-height:1.2;margin:12px 0 20px}
+.content{display:grid;grid-template-columns:360px 1fr;gap:16px;direction:ltr;align-items:start}
+.hero{direction:rtl;min-height:180px;border-top:2px solid #0DCAF0;border-bottom:1px solid #31506e;padding-top:12px}
+.hero-label{font-size:17px;color:#9fb4c9;margin-bottom:8px}.hero-number{font-size:128px;line-height:.9;color:#0DCAF0;font-weight:700;letter-spacing:-5px}.hero-unit{font-size:25px;font-weight:700;color:#fff;margin-top:8px}.hero-copy{font-size:17px;line-height:1.5;color:#b9c8d9;margin-top:8px}
+.results{direction:rtl;border-top:1px solid #31506e}
+.row{display:grid;grid-template-columns:1.45fr 1.15fr 90px;min-height:36px;border-bottom:1px solid #25405d;align-items:center}.row>div{padding:0 10px;font-size:16px}
+.head{min-height:36px;background:#10263e;color:#74e0ff;font-weight:700}.head>div{font-size:14px}.name{font-weight:700;color:#fff}.detail{color:#a9bacb}.status{color:#8be0b0;font-weight:700;text-align:left;direction:ltr}.status.warn{color:#e8c87c}
+.bottom{position:absolute;left:40px;right:40px;bottom:28px;border-top:2px solid #0DCAF0;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.bottom h3{font-size:16px;color:#74e0ff;margin:0 0 6px}.bottom p{font-size:17px;color:#c6d3df;line-height:1.4;margin:0}
+.footer{position:absolute;left:40px;bottom:8px;color:#6e89a5;font-size:13px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="inner">
+<div class="bar"></div>
+<div class="kicker">09 / VALIDATION</div>
+<h1 class="title">التحقق الأمني بعد التقوية</h1>
+<div class="content">
+<section class="hero"><div class="hero-label">النتيجة الكلية</div><div class="hero-number">76</div><div class="hero-unit">اختبارًا ناجحًا</div><div class="hero-copy">0 فشل في المجموعة الكاملة، مع بقاء تحذير توافق خارجي واحد غير أمني.</div></section>
+<section class="results">
+<div class="row head"><div>الفحص</div><div>النطاق</div><div>الحالة</div></div>
+<div class="row"><div class="name">pytest</div><div class="detail">كل الميزات ومسارات الإدارة</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">عزل الإدارة</div><div class="detail">عميل خارجي → 404 غير كاشية</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">Forwarded headers</div><div class="detail">الثقة من proxy مصرح فقط</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">Fail-closed</div><div class="detail">رفض البعيد دون HTTPS + TOTP</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">compileall / JS check</div><div class="detail">سلامة Python وJavaScript</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">Bandit</div><div class="detail">لا نتائج بمستوى -ll</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">pip-audit</div><div class="detail">لا ثغرات معروفة</div><div class="status">PASS</div></div>
+<div class="row"><div class="name">ZIP integrity</div><div class="detail">لا أسرار أو قواعد تشغيلية</div><div class="status">PASS</div></div>
+</section>
+</div>
+</div>
+<div class="bottom"><div><h3>اختبارات الشبكة</h3><p>نجح loopback، ورفض peer الخارجي، ورفض تزوير X-Forwarded-For، وتحقق الوصول البعيد من شروط fail-closed.</p></div><div><h3>ملاحظة توافق</h3><p>تحذير Starlette/httpx مستقبلي فقط؛ لم يفشل أي اختبار ولا يمثل ثغرة مثبتة.</p></div></div>
+<div class="footer">WAF Pro · Evidence-based Security Validation</div>
+</div>
+</body>
+</html>

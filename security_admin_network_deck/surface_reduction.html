@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منع التسريب وتقليل سطح الاستكشاف</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061423}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.inner{padding-top:48px;padding-left:48px;padding-right:48px}
+.bar{height:3px;background:#0D6EFD;width:100%;margin-bottom:18px}
+.kicker{color:#74e0ff;font-size:15px;letter-spacing:2px;font-weight:700}
+.title{font-size:38px;line-height:1.2;margin:12px 0 12px}
+.subtitle{font-size:18px;line-height:1.45;color:#9fb4c9;margin:0 0 24px}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:0;direction:rtl;border-top:1px solid #31506e;border-bottom:1px solid #31506e}
+.column{min-height:220px;padding:14px 12px 0;border-left:1px solid #31506e;position:relative}
+.column:last-child{border-left:0}
+.index{font-size:14px;color:#74e0ff;letter-spacing:1px;font-weight:700;margin-bottom:12px}
+.column h2{font-size:22px;line-height:1.25;margin:0 0 10px;color:#fff}
+.action{font-size:17px;line-height:1.45;color:#b9c8d9;min-height:68px}
+.code{font-family:Consolas,monospace;font-size:15px;line-height:1.45;color:#74e0ff;direction:ltr;text-align:right;display:block;margin-top:12px}
+.impact{position:absolute;left:12px;right:12px;bottom:12px;border-top:1px solid #25405d;padding-top:8px;font-size:15px;line-height:1.4;color:#d6e5ef}
+.impact strong{color:#0DCAF0;font-weight:700}
+/* Move bottom and footer into flow so they don't force extra page bleed */
+.bottom{border-top:2px solid #0DCAF0;padding-top:12px;display:flex;align-items:baseline;gap:16px;margin-top:18px}
+.bottom-label{color:#74e0ff;font-size:15px;font-weight:700;letter-spacing:.4px}
+.bottom-text{font-size:22px;line-height:1.35;color:#fff;font-weight:700}
+.footer{color:#6e89a5;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="inner">
+<div class="bar"></div>
+<div class="kicker">08 / INFORMATION EXPOSURE</div>
+<h1 class="title">منع التسريب وتقليل سطح الاستكشاف</h1>
+<p class="subtitle">العزل الشبكي يمنع الوصول، وهذه الضوابط تقلل ما يمكن معرفته أو تخزينه حتى عند مرور الطلب عبر الطبقات المسموحة.</p>
+<div class="matrix">
+<section class="column"><div class="index">01 / DISCOVERY</div><h2>إغلاق OpenAPI</h2><div class="action">تعطيل OpenAPI وSwagger وReDoc افتراضيًا حتى لا تُكشف المسارات الإدارية ووصفها تلقائيًا.</div><span class="code">/docs · /redoc · /openapi.json</span><div class="impact"><strong>الأثر:</strong> تقليل الاستطلاع الآلي للمسارات.</div></section>
+<section class="column"><div class="index">02 / BROWSER</div><h2>رؤوس الحماية</h2><div class="action">تطبيق CSP وX-Frame-Options وX-Content-Type-Options وReferrer-Policy على الاستجابات الحساسة.</div><span class="code">CSP · DENY · nosniff</span><div class="impact"><strong>الأثر:</strong> تقليل مخاطر العرض داخل سياق غير موثوق.</div></section>
+<section class="column"><div class="index">03 / CACHING</div><h2>منع التخزين المؤقت</h2><div class="action">إرسال Cache-Control: no-store على صفحات الإدارة حتى لا تبقى بيانات الجلسة أو النتائج في وسيط تخزين.</div><span class="code">Cache-Control: no-store</span><div class="impact"><strong>الأثر:</strong> تقليل بقايا البيانات على المتصفح والـ proxy.</div></section>
+<section class="column"><div class="index">04 / SUPPLY CHAIN</div><h2>حزمة نظيفة</h2><div class="action">استبعاد `.env` وقواعد البيانات وملفات cache و`__pycache__` من أرشيف التسليم النهائي.</div><span class="code">ZIP · no secrets · no runtime DB</span><div class="impact"><strong>الأثر:</strong> منع تسريب أسرار التشغيل أثناء التوزيع.</div></section>
+</div>
+
+<div class="bottom"><span class="bottom-label">المبدأ</span><span class="bottom-text">كل معلومة غير ضرورية هي نقطة استطلاع محتملة؛ نغلقها أو نقللها أو نمنع تخزينها.</span></div>
+<div class="footer">WAF Pro · Information Exposure Controls</div>
+
+</div>
+</div>
+</body>
+</html>

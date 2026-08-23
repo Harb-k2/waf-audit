@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخلاصة</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+.slide-container{width:1280px;min-height:720px;background:#081426;color:#f4f7fb;font-family:Arial,"Tahoma",sans-serif;position:relative;overflow:hidden}
+.topline{position:absolute;top:48px;left:72px;right:72px;height:3px;background:#0D6EFD}
+.grid{position:absolute;left:0;top:0;width:48%;min-height:680px;background-image:linear-gradient(rgba(13,110,253,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(13,110,253,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,#000,transparent)}
+.ring{position:absolute;left:116px;top:145px;width:350px;min-height:320px;border:1px solid rgba(13,202,240,.45);border-radius:50%;transform:rotate(18deg)}
+.ring:before,.ring:after{content:"";position:absolute;border:1px solid rgba(13,110,253,.38);border-radius:50%}.ring:before{inset:48px}.ring:after{inset:104px}
+.axis{position:absolute;left:290px;top:174px;width:2px;min-height:260px;background:linear-gradient(#0DCAF0,transparent,#0D6EFD);transform:rotate(42deg)}
+.dot{position:absolute;width:16px;min-height:16px;border-radius:50%;background:#0DCAF0;box-shadow:0 0 0 8px rgba(13,202,240,.13)}.d1{left:265px;top:225px}.d2{left:390px;top:414px;background:#0D6EFD}.d3{left:178px;top:458px;background:#74e0ff}
+.content{position:absolute;right:72px;top:126px;width:650px}
+.kicker{font-size:15px;color:#74e0ff;letter-spacing:2px;font-weight:700;margin-bottom:28px}
+.title{font-size:52px;line-height:1.12;margin:0 0 22px;font-weight:700}
+.lead{font-size:25px;line-height:1.5;color:#dce8f2;margin:0 0 34px}
+.lead strong{color:#74e0ff}
+.decision{border-top:2px solid #0DCAF0;border-bottom:1px solid #31506e;padding-top:18px;padding-bottom:18px}
+.decision-label{font-size:14px;color:#74e0ff;letter-spacing:1.5px;font-weight:700;margin-bottom:10px}
+.decision-text{font-size:27px;line-height:1.35;color:#fff;font-weight:700}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.principle{border-top:1px solid #31506e;padding-top:10px}
+.principle b{display:block;font-size:17px;color:#fff;margin-bottom:6px}
+.principle span{display:block;font-size:14px;line-height:1.35;color:#9fb4c9}
+.footer{position:absolute;bottom:24px;right:72px;color:#6e89a5;font-size:13px}
+.mark{position:absolute;right:72px;top:68px;color:#74e0ff;font-size:13px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="topline"></div>
+<div class="grid"></div>
+<div class="ring"></div>
+<div class="axis"></div>
+<div class="dot d1"></div>
+<div class="dot d2"></div>
+<div class="dot d3"></div>
+<div class="mark">WAF PRO / SECURITY BRIEF</div>
+<div class="content">
+<div class="kicker">الخلاصة التنفيذية</div>
+<h1 class="title">لوحة الإدارة ليست خدمة عامة</h1>
+<p class="lead">أصبحت محمية بمزيج من <strong>العزل الشبكي</strong>، المصادقة متعددة العوامل، التحكم في الصلاحيات، والرفض الآمن عند غياب الشروط.</p>
+<div class="decision">
+<div class="decision-label">القرار التشغيلي</div>
+<div class="decision-text">الوصول المحلي هو الافتراضي؛ الوصول البعيد استثناء موثق ومختبر.</div>
+</div>
+<div class="principles">
+<div class="principle"><b>عزل افتراضي</b><span>Loopback ورفض مبكر لمسارات الإدارة.</span></div>
+<div class="principle"><b>وصول مشروط</b><span>TLS وTOTP وCIDR وproxy موثوق.</span></div>
+<div class="principle"><b>تحقق مستمر</b><span>76 اختبارًا وفحوص امنية ناجحة.</span></div>
+</div>
+</div>
+<div class="footer">WAF Pro · Admin Surface Hardening · أغسطس 2026</div>
+</div>
+</body>
+</html>
